@@ -2,8 +2,7 @@ cask "baton" do
   version "0.1.0"
   sha256 "a2db9d8093caf8523faab982c46fda90c64e808f0474246e3aaf2cab36114bfa"
 
-  url "https://github.com/SATYAM1000/baton/releases/download/v#{version}/Baton.dmg",
-      verified: "github.com/SATYAM1000/baton/"
+  url "https://github.com/SATYAM1000/baton/releases/download/v#{version}/Baton.dmg"
   name "Baton"
   desc "Switch between Claude Code accounts and keep one shared history"
   homepage "https://satyam1000.github.io/baton/"
