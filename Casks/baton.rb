@@ -8,16 +8,17 @@ cask "baton" do
   desc "Switch between Claude Code accounts and keep one shared history"
   homepage "https://satyam1000.github.io/baton/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Baton.app"
   binary "#{appdir}/Baton.app/Contents/Resources/bin/baton"
 
   # Baton is not yet signed with an Apple Developer ID. Without this, macOS
   # refuses to open the app that was just installed.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Baton.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Baton.app"],
+        must_succeed: false
   end
 
   uninstall quit: "app.baton.Baton"
